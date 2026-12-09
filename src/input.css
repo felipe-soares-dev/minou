@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Just+Another+Hand&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,1..1000;1,1..1000&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-white: #F5F3EE;
+    --color-nude: #D8C3A5;
+    --color-purple: #6A2C91;
+    --color-indigo: #4A1F66;
+    --color-yellow: #F5C518;
+
+    --font-amatic: "Amatic SC", cursive;
+    --font-just-another-hand: "Just Another Hand", cursive;
+    --font-roboto: "Roboto", sans-serif;
+    --font-sofia: "Sofia Sans Extra Condensed", sans-serif;
+}

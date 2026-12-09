@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINOU</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="flex min-h-screen flex-col bg-radial from-white to-nude/60 font-roboto text-indigo">
+
+    <!-- HEADER -->
+    <header class="border-b border-nude/90 bg-white">
+        <div class="mx-auto flex max-w-[1900px] flex-wrap items-center justify-between gap-y-3 px-4 py-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-6 xl:px-10">
+
+            <!-- Marca -->
+            <a href="#" class="flex items-center gap-2 justify-self-start xl:gap-3">
+                <span class="grid size-7 place-items-center rounded-lg bg-indigo lg:size-8 xl:size-10 2xl:size-12">
+                    <img src="./images/logo.png" alt="" class="size-5 object-contain lg:size-6 xl:size-7 2xl:size-8">
+                </span>
+                <span class="font-amatic text-2xl font-bold lg:text-3xl xl:text-4xl 2xl:text-5xl">Minou</span>
+            </a>
+
+            <!-- Menu -->
+            <nav aria-label="Menu principal" class="order-last w-full overflow-x-auto lg:order-none lg:w-auto">
+                <ul class="flex w-max items-center gap-2 text-xs font-medium xl:gap-8 xl:text-sm">
+                    <li><a href="#" aria-current="page" class="block border-b-2 border-yellow px-2 py-1 xl:px-3">Registrar</a></li>
+                    <li><a href="#" class="block border-b-2 border-transparent px-2 py-1 text-indigo/60 transition hover:text-indigo xl:px-3">Limites</a></li>
+                    <li><a href="#" class="block border-b-2 border-transparent px-2 py-1 text-indigo/60 transition hover:text-indigo xl:px-3">Relatórios</a></li>
+                    <li><a href="#" class="block border-b-2 border-transparent px-2 py-1 text-indigo/60 transition hover:text-indigo xl:px-3">Metas</a></li>
+                    <li><a href="#" class="block border-b-2 border-transparent px-2 py-1 text-indigo/60 transition hover:text-indigo xl:px-3">Investimentos</a></li>
+                </ul>
+            </nav>
+
+            <!-- Usuário -->
+            <div class="flex items-center gap-2 justify-self-end sm:gap-3">
+                <div class="text-right leading-none">
+                    <p class="text-[10px] text-indigo/60 sm:text-xs xl:text-[17px]">Despesas do mês</p>
+                    <p class="mt-0.5 font-sofia text-base font-bold sm:text-lg xl:text-2xl">R$ 4.494,90</p>
+                </div>
+                <span class="h-6 w-px bg-nude" aria-hidden="true"></span>
+                <button type="button" class="grid size-7 place-items-center rounded-full bg-nude text-[10px] font-semibold">MA</button>
+                <button type="button" class="rounded-md bg-purple px-3 py-1 text-xs font-medium text-white transition hover:bg-indigo">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="mx-auto flex w-full max-w-[1900px] flex-1 flex-col px-4 py-6 sm:px-6 sm:py-10 xl:px-10 xl:py-14">
+
+        <h1 class="text-2xl font-bold sm:text-3xl xl:text-4xl">Registrar movimentação</h1>
+        <p class="mt-1 text-sm text-indigo/60 xl:text-base">Uma entrada clara, uma decisão de cada vez.</p>
+
+        <!-- Cartão: formulário + prévia -->
+        <div class="mt-6 grid flex-1 grid-cols-1 overflow-hidden rounded-2xl border-2 border-nude/70 bg-white p-4 shadow-2xl sm:mt-8 sm:p-7 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
+
+            <!-- Formulário -->
+            <form class="flex min-w-0 flex-col p-1 sm:p-6 xl:p-12">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-purple xl:text-xs">Nova movimentação</p>
+                <h2 class="mt-1 text-xl font-medium xl:text-2xl">Preencha os dados principais</h2>
+
+                <!-- Despesa / Receita -->
+                <div class="mt-6 inline-flex w-fit gap-1 rounded-lg bg-nude/40 p-1 text-sm font-medium xl:mt-8">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="tipo" class="peer sr-only" checked>
+                        <span class="block rounded-md px-5 py-1.5 transition peer-checked:bg-indigo peer-checked:text-white xl:px-6 xl:py-2">Despesa</span>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="tipo" class="peer sr-only">
+                        <span class="block rounded-md px-5 py-1.5 transition peer-checked:bg-indigo peer-checked:text-white xl:px-6 xl:py-2">Receita</span>
+                    </label>
+                </div>
+
+                <!-- Campos -->
+                <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:mt-8 xl:gap-7">
+                    <div class="min-w-0">
+                        <label for="descricao" class="text-xs font-semibold xl:text-sm">Descrição</label>
+                        <input id="descricao" type="text" placeholder="Ex.: Supermercado Central"
+                            class="mt-1.5 w-full rounded-lg border border-nude bg-white px-3 py-2.5 text-base outline-none focus:border-purple focus:ring-2 focus:ring-purple/20 xl:py-3">
+                    </div>
+
+                    <div class="min-w-0">
+                        <label for="valor" class="text-xs font-semibold xl:text-sm">Valor</label>
+                        <input id="valor" type="number" step="0.01" placeholder="R$ 0,00"
+                            class="mt-1.5 w-full rounded-lg border border-nude bg-white px-3 py-2.5 text-base outline-none focus:border-purple focus:ring-2 focus:ring-purple/20 xl:py-3">
+                    </div>
+
+                    <div class="min-w-0">
+                        <label for="data" class="text-xs font-semibold xl:text-sm">Data</label>
+                        <input id="data" type="date"
+                            class="mt-1.5 w-full rounded-lg border border-nude bg-white px-3 py-2.5 text-base outline-none focus:border-purple focus:ring-2 focus:ring-purple/20 xl:py-3">
+                    </div>
+
+                    <div class="min-w-0">
+                        <label for="categoria" class="text-xs font-semibold xl:text-sm">Categoria</label>
+                        <select id="categoria"
+                            class="mt-1.5 w-full rounded-lg border border-nude bg-white px-3 py-2.5 text-base outline-none focus:border-purple focus:ring-2 focus:ring-purple/20 xl:py-3">
+                            <option>Moradia</option>
+                            <option>Alimentação</option>
+                            <option>Transporte</option>
+                            <option>Saúde</option>
+                        </select>
+                        <button type="button" class="mt-2 rounded-full border border-dashed border-purple px-3 py-1 text-xs text-purple transition hover:bg-purple/10">+ Criar categoria</button>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="obs" class="text-xs font-semibold xl:text-sm">Observação <span class="font-normal text-indigo/60">(opcional)</span></label>
+                        <textarea id="obs" rows="4" placeholder="Contexto adicional para lembrar depois"
+                            class="mt-1.5 w-full resize-none rounded-lg border border-nude bg-white px-3 py-2.5 text-base outline-none focus:border-purple focus:ring-2 focus:ring-purple/20 xl:py-3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Botão (fica sempre no fim do cartão) -->
+                <div class="mt-6 flex flex-col gap-3 border-t border-nude/60 pt-6 sm:mt-auto sm:flex-row sm:items-center sm:gap-4">
+                    <button type="submit" class="w-full rounded-lg bg-purple px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo sm:w-auto xl:px-6 xl:py-3 xl:text-base">Salvar movimentação</button>
+                    <span class="text-xs text-indigo/60 xl:text-sm">Revise os dados antes de salvar.</span>
+                </div>
+            </form>
+
+            <!-- Painel de prévia -->
+            <aside class="mt-6 min-w-0 rounded-lg bg-indigo p-5 text-white lg:mt-0 lg:ml-6 xl:ml-12 xl:p-12">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-nude xl:text-xs">Prévia da operação</p>
+
+                <p class="mt-6 text-[10px] font-semibold uppercase text-nude xl:text-xs">Saída prevista</p>
+                <p class="mt-1 font-sofia text-4xl font-bold xl:text-5xl">- R$ 0,00</p>
+
+                <dl class="mt-6 space-y-3 border-t border-white/15 pt-6 text-sm xl:text-base">
+                    <div>
+                        <dt class="text-[10px] text-nude xl:text-xs">Descrição</dt>
+                        <dd class="font-medium">Ainda não informada</dd>
+                    </div>
+                    <div>
+                        <dt class="text-[10px] text-nude xl:text-xs">Categoria</dt>
+                        <dd class="font-medium">Moradia</dd>
+                    </div>
+                </dl>
+
+                <div class="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 xl:p-5">
+                    <p class="text-[10px] text-nude xl:text-xs">Saldo estimado após a operação</p>
+                    <p class="mt-1 font-sofia text-2xl font-bold text-yellow xl:text-3xl">R$ 7.905,10</p>
+                    <p class="mt-1 text-[10px] text-nude xl:text-xs">Saldo atual: R$ 7.905,10</p>
+                </div>
+
+                <!-- Categorias -->
+                <div class="mt-8 border-t border-white/15 pt-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-nude xl:text-xs">Categorias</p>
+                        <button type="button" class="text-xs text-yellow hover:underline xl:text-sm">+ Nova</button>
+                    </div>
+                    <ul class="mt-3 divide-y divide-white/10 text-sm xl:text-base">
+                        <li class="flex items-center justify-between py-2 xl:py-3">
+                            Moradia
+                            <span class="flex gap-3 text-xs text-nude xl:text-sm">
+                                <button type="button" class="hover:text-white">Editar</button>
+                                <button type="button" class="hover:text-white">Excluir</button>
+                            </span>
+                        </li>
+                        <li class="flex items-center justify-between py-2 xl:py-3">
+                            Alimentação
+                            <span class="flex gap-3 text-xs text-nude xl:text-sm">
+                                <button type="button" class="hover:text-white">Editar</button>
+                                <button type="button" class="hover:text-white">Excluir</button>
+                            </span>
+                        </li>
+                        <li class="flex items-center justify-between py-2 xl:py-3">
+                            Transporte
+                            <span class="flex gap-3 text-xs text-nude xl:text-sm">
+                                <button type="button" class="hover:text-white">Editar</button>
+                                <button type="button" class="hover:text-white">Excluir</button>
+                            </span>
+                        </li>
+                        <li class="flex items-center justify-between py-2 xl:py-3">
+                            Saúde
+                            <span class="flex gap-3 text-xs text-nude xl:text-sm">
+                                <button type="button" class="hover:text-white">Editar</button>
+                                <button type="button" class="hover:text-white">Excluir</button>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+</body>
+
+</html>
